@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * Autodesk brand theme — the same palette and type as Forma Hub Lens.
+ *
+ * Artifakt is Autodesk-proprietary. Per the brand rules, Arial is the sole
+ * fallback and the two are never mixed — so each family lists Artifakt first
+ * and Arial as the only fallback.
+ */
+@theme {
+  /* dk1 / lt1 / dk2 / lt2 */
+  --color-adsk-black: #000000;
+  --color-adsk-white: #ffffff;
+  --color-adsk-gray: #666666;
+  --color-adsk-offwhite: #f5f5f0;
+
+  /* accent1..6 */
+  --color-adsk-gold: #f09d4f;
+  /* accent2 — defined for palette completeness; the UI uses Yellow as its action accent. */
+  --color-adsk-flame: #f2510a;
+  --color-adsk-blue: #1d91d0;
+  --color-adsk-teal: #2ad0a9;
+  --color-adsk-yellow: #fffe00;
+  --color-adsk-lightgray: #d5d5cb;
+
+  /* hlink / folHlink */
+  --color-adsk-link: #1278af;
+  --color-adsk-linkvisited: #d34612;
+
+  /*
+   * Change Lab status tones, drawn from the same palette so a release screen
+   * never introduces a colour Hub Lens doesn't have:
+   *   pass    — verified, pass, API-supported        (accent4 Teal, used as a tint)
+   *   warn    — exception, needs validation, paused   (accent1 Orange Gold)
+   *   fail    — failed, fail, blocker, high risk      (folHlink, the brand's red)
+   *   info    — running, in review                    (accent3 Blue, the data colour)
+   *   neutral — pending, skipped, manual              (accent6 Light Gray)
+   */
+  --color-status-pass: #2ad0a9;
+  --color-status-warn: #f09d4f;
+  --color-status-fail: #d34612;
+  --color-status-info: #1d91d0;
+  --color-status-neutral: #d5d5cb;
+
+  --font-legend: "Artifakt Legend", Arial, sans-serif;
+  --font-element: "Artifakt Element", Arial, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-adsk-offwhite);
+  color: var(--color-adsk-black);
+}
+
+/*
+ * Compact admin density: release screens are tables of folders, subjects and
+ * projects, so the base size is 13px and most chrome is 11–12px (text-xs and
+ * text-[11px]), as in Hub Lens.
+ */
+body {
+  font-family: var(--font-element);
+  font-size: 13px;
+  line-height: 1.45;
+  font-feature-settings: "tnum" 1;
+}
+
+/* Artifakt Legend Bold for every heading and badge. */
+h1,
+h2,
+h3,
+h4,
+.font-legend {
+  font-family: var(--font-legend);
+  font-weight: 700;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark surfaces: black background, white body text, yellow titles. */
+.surface-dark {
+  background: var(--color-adsk-black);
+  color: var(--color-adsk-white);
+}
+.surface-dark h1,
+.surface-dark h2,
+.surface-dark .title-on-dark {
+  color: var(--color-adsk-yellow);
+}
+
+a.link {
+  color: var(--color-adsk-link);
+}
+a.link:visited {
+  color: var(--color-adsk-linkvisited);
+}
+a.link:hover {
+  text-decoration: underline;
+}
+
+/*
+ * Focus rings are Yellow, as in Hub Lens. Yellow alone vanishes on the
+ * off-white body, so the ring sits on a black hairline: yellow + black reads
+ * on the black header and on white cards alike.
+ */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-adsk-yellow);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-adsk-black);
+}
+
+/* Disclosure rows (diff details, evidence) use their own chevron. */
+summary {
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-adsk-lightgray);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.62);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
