@@ -1,5 +1,7 @@
 # Forma Change Lab — Architecture
 
+> **Demo branch:** the canonical model and release engines are shared with the full sample, but request handling always selects the synthetic source. The live-source and OAuth architecture described below applies to [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main); OAuth routes and live-workspace selection are absent from this publication. See [the demo runtime boundary](DEVELOPMENT.md#anonymous-synthetic-boundary).
+
 Forma Change Lab is the **pre-production and release-management system** for Autodesk Forma hub
 configuration. It is where a proposed standard is built, tested, approved, rolled out in waves,
 verified and, where APS allows, rolled back.

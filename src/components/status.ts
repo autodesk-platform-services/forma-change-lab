@@ -399,7 +399,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Release history", href: "/history" },
     ],
   },
-  { label: "Admin", items: [{ label: "Settings & connection", href: "/settings" }] },
+  { label: "Admin", items: [{ label: "Demo settings", href: "/settings" }] },
 ];
 
 /**

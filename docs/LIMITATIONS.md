@@ -1,5 +1,7 @@
 # Known limitations
 
+> **Demo branch:** all actions use fictional local data. Live API support and authorization limits below describe the full application on [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main). This runtime has no Autodesk sign-in, live-workspace selector or live API access. Visitors share the demo instance's state; see [Demo security](SECURITY.md).
+
 Change Lab can prepare and test more configuration than it can write through APS. The live support
 levels come from [`SUPPORT_NOTES`](../src/lib/sources/live/support.ts) and the
 APS documentation and sample tests. An `api` badge identifies the implemented, documented write path;

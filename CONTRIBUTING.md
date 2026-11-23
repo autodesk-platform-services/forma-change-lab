@@ -1,8 +1,10 @@
 # Contributing
 
+> **Demo branch:** keep the synthetic-only request context and absent OAuth routes intact. The full application's live sign-in and authorization controls are maintained separately on [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main).
+
 ## Set up
 
-Follow [Development and live setup](docs/DEVELOPMENT.md) to run the synthetic demo. Read the [architecture](docs/ARCHITECTURE.md) and [component conventions](docs/COMPONENTS.md) before changing code.
+Follow [Demo development and hosting](docs/DEVELOPMENT.md) to run the synthetic demo. Read the [architecture](docs/ARCHITECTURE.md) and [component conventions](docs/COMPONENTS.md) before changing code.
 
 ## Make a change
 
@@ -25,7 +27,7 @@ npm run build
 
 Add regression coverage for behavior changes and fixes. For interface changes, check the affected forms and navigation in the demo browser. For documentation changes, verify commands, relative links and examples against the implementation.
 
-Use synthetic fixtures for automated checks. Perform deliberate live validation on a sandbox project with the hub administrator present. Read the [live-call controls](docs/SECURITY.md#live-calls-and-confirmations) before making live requests.
+Use synthetic fixtures for automated checks. Perform deliberate live validation on a sandbox project with the hub administrator present. Read the [live-call controls](https://github.com/autodesk-platform-services/forma-change-lab/blob/main/docs/SECURITY.md#live-calls-and-confirmations) before making live requests.
 
 ## Describe a pull request
 

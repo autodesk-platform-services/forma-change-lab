@@ -39,7 +39,7 @@ export default async function HomePage() {
     <>
       <PageHeader
         title="Forma Change Lab"
-        subtitle="Lens is the production cockpit. Change Lab is pre-production and release management."
+        subtitle="Explore configuration testing and release management with a fully synthetic Forma hub."
         meta={<><Pill>{summary.hubLabel}</Pill><Pill>{plural(summary.counts.projects, "project")} · {plural(summary.counts.templates, "template")}</Pill></>}
         actions={<><LinkButton href="/snapshots#capture">Capture a baseline</LinkButton><LinkButton href="/sandboxes/new?from=template" variant="primary">Build a proposed standard</LinkButton></>}
       />

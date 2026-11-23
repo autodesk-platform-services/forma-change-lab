@@ -1,5 +1,7 @@
 # Forma Change Lab — Components and page conventions
 
+> **Demo branch:** shared UI examples below also describe the full application on [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main). This runtime always supplies the synthetic context, has no sign-in gate or workspace switch, and uses `force-dynamic` in its layout instead of reading authentication cookies.
+
 Everything a page needs to look and behave like the rest of Change Lab. The shell (black header,
 workspace switch, sidebar, ribbons, footer) is `src/app/layout.tsx`; pages render only their
 content. Theme: `src/app/globals.css` (Autodesk palette from Hub Lens + Change Lab status tokens).
@@ -79,12 +81,12 @@ export default async function PackagesPage({ searchParams }: { searchParams: Pro
 
 Rules:
 
-- **Always** start with `getRequestContext()` and gate on `ctx`. Use `WorkspaceGate` (it picks
-  `SetupRequired` when `.env.local` is incomplete, else `SignInRequired`). Never call services
-  without a context; never read cookies yourself.
+- **Always** start with `getRequestContext()` before calling services. This branch always returns
+  the synthetic context. The `WorkspaceGate` and sign-in examples apply to the full application
+  on `main`; never add a live source or authentication-cookie lookup to this demo.
 - Records are per workspace. A detail page whose record is missing calls `notFound()` (from
   `next/navigation`); `src/app/not-found.tsx` explains that demo and live records never mix.
-- Every page is dynamic (the layout reads cookies) — don't add `export const dynamic`.
+- Every demo page is dynamic through the layout's `export const dynamic = "force-dynamic"`.
 - Wrap the page in nothing: the layout already provides `<main>` (max-width 1500px, padding).
   Lay out with plain Tailwind (`grid gap-4 lg:grid-cols-3`, `space-y-4`).
 - Long reads (live capture) are fine in server components; `src/app/loading.tsx` shows a skeleton.

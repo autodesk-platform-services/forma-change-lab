@@ -1,5 +1,7 @@
 # View as role
 
+> **Demo branch:** role and member previews use fictional captured data only. Live capture instructions below apply to the full application on [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main). No Autodesk identity is impersonated or authenticated in this runtime.
+
 **Test personas → View as role** opens a read-only preview of a project's captured role configuration. It can answer questions such as “Which folders grant Superintendent access?” or “What changes for a Project Manager in this sandbox?” without creating a saved test persona.
 
 The preview calculates permission grants and workflow eligibility from a stored snapshot or sandbox. It does not authenticate as another Autodesk user, open another person's account, or display that person's actual files, issues, forms, submittals or other project content.

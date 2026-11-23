@@ -10,9 +10,6 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
   const { ctx, workspace } = await getRequestContext();
-  if (!ctx) {
-    return Response.json({ error: "The live workspace needs an Autodesk sign-in." }, { status: 401, headers: { "Cache-Control": "no-store" } });
-  }
   const entity = new URL(request.url).searchParams.get("entity") ?? undefined;
   const entries = auditLog(ctx, { entityType: entity, limit: 100_000 });
   const stamp = new Date().toISOString().slice(0, 10);

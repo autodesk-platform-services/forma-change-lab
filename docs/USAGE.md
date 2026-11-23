@@ -1,5 +1,7 @@
 # Usage
 
+> **Demo branch:** this publication opens anonymously in the synthetic workspace only. Live-hub, sign-in and OAuth instructions in the full workflow reference below apply to [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main), not this runtime. For this branch's commands and storage configuration, use [Demo development and hosting](DEVELOPMENT.md).
+
 Change Lab follows one lifecycle:
 
 ```text
@@ -243,4 +245,4 @@ Settings are per workspace. Every change is audited.
 
 ## Development
 
-See [Development and live setup](DEVELOPMENT.md) for prerequisites, APS configuration, authentication scopes, local commands and validation.
+See [Demo development and hosting](DEVELOPMENT.md) for this branch's prerequisites, commands, storage and validation. The full application's APS configuration and authentication scopes remain in [main's development guide](https://github.com/autodesk-platform-services/forma-change-lab/blob/main/docs/DEVELOPMENT.md).

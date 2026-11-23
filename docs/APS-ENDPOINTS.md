@@ -1,5 +1,7 @@
 # APS endpoints the code calls
 
+> **Demo branch reference only:** this synthetic runtime calls none of the Autodesk endpoints below. They describe the full application's adapters on [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main). Demo application entry points cannot reach those adapters.
+
 This is the inventory of the implemented live source and sign-in flow as of **2026-10-01**, derived
 from [`src/lib/aps/`](../src/lib/aps/) and [`src/lib/sources/live/`](../src/lib/sources/live/). It includes
 **46 method/path pairs**, counting the browser authorization redirect and token exchange once each.

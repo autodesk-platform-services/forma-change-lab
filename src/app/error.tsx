@@ -29,10 +29,6 @@ export default function RouteError({
     error && typeof error === "object" && "digest" in error && typeof (error as { digest?: unknown }).digest === "string"
       ? (error as { digest: string }).digest
       : null;
-  const needsSignIn =
-    (error instanceof Error && (error.name === "LiveSignInRequiredError" || error.name === "UnauthorizedError")) ||
-    /sign[- ]?in/i.test(message);
-
   return (
     <div className="mx-auto max-w-2xl py-6">
       <Card title="This page could not be loaded">
@@ -53,15 +49,8 @@ export default function RouteError({
             <button type="button" onClick={() => (retry ?? reset)()} className={buttonClass("primary")}>
               Try again
             </button>
-            {needsSignIn && (
-              <LinkButton href="/api/aps/login" native>
-                Sign in with Autodesk
-              </LinkButton>
-            )}
             <LinkButton href="/">Change Lab home</LinkButton>
-            <LinkButton href="?workspace=demo" variant="ghost" native>
-              Switch to the demo hub
-            </LinkButton>
+            <LinkButton href="/history" variant="ghost">Release history</LinkButton>
           </div>
         </div>
       </Card>

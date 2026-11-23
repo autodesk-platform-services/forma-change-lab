@@ -9,9 +9,7 @@ import { resetDemoWorkspace } from "@/lib/services/seed";
 import { getSettings, saveSettings } from "@/lib/services/settings";
 
 /**
- * Settings & connection actions. Workspace settings are per workspace (demo
- * and live keep their own). The demo reset only ever touches the demo
- * workspace — the service refuses anything else, and so does this action.
+ * Settings actions for the local synthetic workspace.
  */
 
 const LABELS: Record<keyof WorkspaceSettings, string> = {
@@ -58,7 +56,7 @@ export async function saveSettingsAction(formData: FormData): Promise<ActionResu
 export async function resetDemoAction(formData: FormData): Promise<ActionResult> {
   try {
     const ctx = await requireServiceContext();
-    if (ctx.workspace !== "demo") return { ok: false, message: "Only the demo workspace can be reset. The live hub is never reset." };
+    if (ctx.workspace !== "demo") return { ok: false, message: "Only the demo workspace can be reset." };
     if (String(formData.get("confirm") ?? "").trim() !== RESET_DEMO_PHRASE) {
       return { ok: false, message: `Type ${RESET_DEMO_PHRASE} to confirm.` };
     }

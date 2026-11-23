@@ -322,7 +322,7 @@ test("navigation lists the 5 groups and every item from ARCHITECTURE.md › UI",
     "Post-release validation /validation",
     "Rollback /rollback",
     "Release history /history",
-    "Settings & connection /settings",
+    "Demo settings /settings",
   ]);
 });
 
@@ -973,21 +973,26 @@ test("ModelSummary never shows 0 for a domain that wasn't captured", () => {
   assert.match(stats, /Members<\/dt><dd[^>]*>—/);
 });
 
-test("Gates explain sign-in and offer the demo hub", () => {
+test("Gates keep inherited entry points inside the synthetic demo hub", () => {
   const signIn = html("signIn");
-  assert.match(signIn, /href="\/api\/aps\/login"/);
-  assert.match(signIn, /href="\?workspace=demo"/);
-  assert.match(signIn, /three-legged/);
-  assert.match(signIn, /member of the configured hub/);
+  assert.match(signIn, /Demo workspace unavailable/);
+  assert.doesNotMatch(signIn, /\/api\/aps\/login|Sign in with Autodesk/);
   const setup = html("setup");
+  assert.match(setup, /Demo workspace unavailable/);
   assert.match(setup, /APS_CLIENT_ID is not set/);
-  assert.match(setup, /\.env\.local/);
-  assert.match(html("gateProblems"), /Live hub not configured/);
-  assert.match(html("gateSignIn"), /Sign in with Autodesk/);
-  assert.match(html("liveNotice"), /This writes to Forma/);
-  assert.match(html("liveNotice"), /across 20 projects/);
-  assert.match(html("demoNotice"), /Nothing is sent to Autodesk/);
-  assert.match(html("demoNotice"), /across 1 project only/);
+  assert.doesNotMatch(setup, /\.env\.local|\/api\/aps\/login|Sign in with Autodesk/);
+  assert.match(html("gateProblems"), /Demo workspace unavailable/);
+  assert.match(html("gateSignIn"), /Demo workspace unavailable/);
+  assert.doesNotMatch(html("gateSignIn"), /\/api\/aps\/login|Sign in with Autodesk/);
+  const liveNotice = html("liveNotice");
+  assert.match(liveNotice, /Demo hub/);
+  assert.match(liveNotice, /Nothing is sent to Autodesk/);
+  assert.match(liveNotice, /across 20 projects only/);
+  assert.doesNotMatch(liveNotice, /This writes to Forma/);
+  const demoNotice = html("demoNotice");
+  assert.match(demoNotice, /Demo hub/);
+  assert.match(demoNotice, /Nothing is sent to Autodesk/);
+  assert.match(demoNotice, /across 1 project only/);
 });
 
 test("ConfirmAction starts disabled and submits the typed phrase", () => {
@@ -1014,46 +1019,29 @@ test("Nav highlights exactly the active route", () => {
   assert.match(pkg, /Approvals<\/span><span[^>]*>2<\/span>/);
 });
 
-test("root layout: header, workspace switch, ribbons, nav and footer", () => {
+test("root layout: demo-only header, ribbon, nav and footer", () => {
   const demo = html("layoutDemo");
   assert.match(demo, /<html lang="en">/);
   assert.match(demo, /src="\/autodesk-logo.png"/);
-  assert.match(demo, />Forma Change Lab</);
-  assert.match(demo, /role="group" aria-label="Workspace"/);
-  assert.match(demo, /aria-current="true"[^>]*>Demo hub/);
-  assert.match(demo, /name="workspace" value="live"/);
-  assert.doesNotMatch(demo, /name="workspace" value="demo"/, "the current workspace is not a button");
-  assert.match(demo, /Synthetic demo hub — nothing here touches Autodesk\./);
-  assert.match(demo, /Northwind Builders \(Demo\): fictional/);
-  assert.match(demo, /href="\/api\/aps\/login"[^>]*>Sign in with Autodesk/);
+  assert.match(demo, />Forma Change Lab Demo</);
+  assert.match(demo, />Demo hub</);
+  assert.match(demo, /No sign-in required/);
+  assert.match(demo, /Synthetic demo hub — no Autodesk sign-in or API calls\./);
+  assert.match(demo, /Northwind Builders \(Demo\): fictional projects, people and companies/);
+  assert.doesNotMatch(demo, /role="group" aria-label="Workspace"|name="workspace"/);
+  assert.doesNotMatch(demo, /\/api\/aps\/login|Sign in with Autodesk|Live hub/);
   assert.equal(count(demo, "<nav aria-label=\"Change Lab"), 2, "sidebar + small-screen menu");
   assert.equal(count(demo, /aria-current="page"[^>]*><span[^>]*>Approvals/), 2);
   assert.match(demo, /<main id="main"[^>]*>[\s\S]*PAGE CONTENT/);
   assert.match(demo, /href="#main"[^>]*>Skip to content/);
-  assert.match(demo, /Autodesk and Forma are registered trademarks of Autodesk, Inc\. Internal use only\./);
-
-  const live = html("layoutLive");
-  assert.match(live, /aria-current="true"[^>]*>Live hub/);
-  assert.match(live, /name="workspace" value="demo"/);
-  assert.match(live, /Jordan Lee/);
-  assert.match(live, />Sign out</);
-  assert.match(live, /Fabrikam Hub/);
-  assert.match(live, /Reads come from Forma as Jordan Lee/);
-  assert.doesNotMatch(live, /Synthetic demo hub/);
-
-  const signedOut = html("layoutLiveSignedOut");
-  assert.match(signedOut, /Sign in with Autodesk/);
-  assert.doesNotMatch(signedOut, /Synthetic demo hub|Workspace unavailable|not configured/);
-
-  const problems = html("layoutProblems");
-  assert.match(problems, /Live hub not configured:<\/strong> APS_CLIENT_ID is not set\./);
-  assert.match(problems, /href="\/settings"[^>]*>Live hub not configured/);
-  assert.doesNotMatch(problems, /\/api\/aps\/login/, "no sign-in link that would 500");
+  assert.match(demo, /Autodesk and Forma are registered trademarks of Autodesk, Inc\. Synthetic demonstration data only\./);
 
   const failed = html("layoutError");
-  assert.match(failed, /Workspace unavailable\.<\/strong> createDemoSource: not implemented/);
-  assert.match(failed, /aria-current="true"[^>]*>Live hub/, "workspace falls back to the cookie");
-  assert.match(failed, /href="\?workspace=demo"[^>]*>Switch to the demo hub/);
+  assert.match(failed, /Demo workspace unavailable\.<\/strong> createDemoSource: not implemented/);
+  assert.match(failed, />Demo hub</);
+  assert.match(failed, /No sign-in required/);
+  assert.doesNotMatch(failed, /role="group" aria-label="Workspace"|name="workspace"/);
+  assert.doesNotMatch(failed, /\/api\/aps\/login|Sign in with Autodesk|Live hub/);
   assert.match(failed, /PAGE CONTENT/);
 });
 
@@ -1062,6 +1050,6 @@ test("error, not-found and loading pages render", () => {
   assert.match(error, /ensureDemoSeeded: not implemented/);
   assert.match(error, /123abc/);
   assert.match(error, /Try again/);
-  assert.match(html("notFound"), /doesn&#x27;t exist in the current workspace/);
+  assert.match(html("notFound"), /doesn&#x27;t exist in the demo workspace/);
   assert.match(html("loading"), /role="status"/);
 });

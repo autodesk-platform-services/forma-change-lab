@@ -1,8 +1,8 @@
 {
-  "name": "forma-change-lab",
+  "name": "forma-change-lab-demo",
   "version": "0.1.0",
   "private": true,
-  "description": "Forma Change Lab — capture, sandbox, test, approve, release and verify configuration changes across an Autodesk Forma hub",
+  "description": "Credential-free synthetic demo of configuration testing and controlled release management for Autodesk Forma",
   "scripts": {
     "dev": "next dev -p 8080",
     "build": "next build",

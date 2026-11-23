@@ -4,8 +4,8 @@ import { deploymentGate, getDeployment, isDeploymentRunning, waveCounts } from "
 
 /**
  * Deployment status for the monitor's poller. Read-only, scoped to the
- * request's workspace (a demo id is not found in live and vice versa), and
- * never cached: the poller stops once `running` is false.
+ * local demo workspace and never cached: the poller stops once `running` is
+ * false.
  */
 
 export const dynamic = "force-dynamic";
@@ -24,12 +24,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
     );
   }
   const { ctx, workspace } = request;
-  if (!ctx) {
-    return NextResponse.json(
-      { error: "The live workspace needs an Autodesk sign-in.", workspace },
-      { status: 401, headers: NO_STORE },
-    );
-  }
 
   const deployment = getDeployment(ctx, id);
   if (!deployment) {

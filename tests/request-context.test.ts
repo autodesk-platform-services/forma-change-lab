@@ -2,44 +2,46 @@ import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import test from "node:test";
 
-// Replace only the request context's boundary dependencies. This exercises
-// its real workspace-selection code without a Next request or Autodesk calls.
-const state = { chosen: "demo", validated: 0, stored: 0, liveSources: 0, seeded: 0 };
-(globalThis as unknown as { contextTestState: typeof state }).contextTestState = state;
-const session = `{ id: "local-session", userId: "autodesk-user", userName: "Test User", userEmail: "test@example.invalid" }`;
+process.env.APS_CLIENT_ID = "forged-client";
+process.env.APS_CLIENT_SECRET = "forged-secret";
+process.env.FORMA_HUB_ID = "forged-hub";
+
+const state = { forbiddenImports: 0, seeded: 0 };
+(globalThis as unknown as { demoContextTestState: typeof state }).demoContextTestState = state;
+
+const forbidden = new Set(["next/headers", "./aps/auth", "./env", "./sources/live"]);
 const stubs: Record<string, string> = {
   "server-only": "export {};",
-  "next/headers": 'export async function cookies() { return { get(name) { return name === "change_lab_workspace" ? { value: globalThis.contextTestState.chosen } : undefined; } }; }',
-  "react": "export const cache = (fn) => fn;",
-  "./aps/auth": `export async function getSession() { globalThis.contextTestState.validated++; return ${session}; } export async function getStoredSession() { globalThis.contextTestState.stored++; return ${session}; }`,
-  "./env": 'export const configProblems = () => []; export const env = { hubId: "test-hub", region: "US" };',
-  "./services/seed": "export async function ensureDemoSeeded() { globalThis.contextTestState.seeded++; }",
-  "./sources/demo": 'export const createDemoSource = () => ({ workspace: "demo" });',
-  "./sources/live": 'export function createLiveSource() { globalThis.contextTestState.liveSources++; return { workspace: "live" }; }',
+  react: "export const cache = (fn) => fn;",
+  "./services/seed": "export async function ensureDemoSeeded() { globalThis.demoContextTestState.seeded++; }",
+  "./sources/demo": 'export const createDemoSource = () => ({ workspace: "demo", label: "Northwind Builders (Demo)" });',
 };
+
 const hook = registerHooks({
   resolve(specifier, context, nextResolve) {
+    if (context.parentURL?.includes("/src/lib/context.ts") && forbidden.has(specifier)) {
+      state.forbiddenImports++;
+      return { url: `data:text/javascript,${encodeURIComponent("export {};")}`, shortCircuit: true };
+    }
     if (context.parentURL?.includes("/src/lib/context.ts") && stubs[specifier]) {
       return { url: `data:text/javascript,${encodeURIComponent(stubs[specifier])}`, shortCircuit: true };
     }
     return nextResolve(specifier, context);
   },
 });
-const modulePath = "../src/lib/context.ts?request-context-test";
-const { getRequestContext } = await import(modulePath);
+
+const { getRequestContext, requireServiceContext } = await import("../src/lib/context.ts");
 hook.deregister();
 
-test("explicit demo uses local identity without refreshing or verifying Autodesk; live still validates", async () => {
-  const demo = await getRequestContext();
-  assert.equal(demo.workspace, "demo");
-  assert.equal(demo.ctx.actor.id, "autodesk-user");
-  assert.equal(state.stored, 1);
-  assert.equal(state.validated, 0);
-  assert.equal(state.liveSources, 0);
+test("request context is permanently locked to the synthetic demo hub", async () => {
+  const request = await getRequestContext();
+  assert.equal(request.workspace, "demo");
+  assert.equal(request.session, null);
+  assert.deepEqual(request.configProblems, []);
+  assert.equal(request.ctx.workspace, "demo");
+  assert.equal(request.ctx.actor.id, "demo-admin");
+  assert.equal(request.ctx.source.workspace, "demo");
+  assert.equal(state.forbiddenImports, 0, "the demo boundary must not import cookies, auth, env, or the live source");
   assert.equal(state.seeded, 1);
-  state.chosen = "live";
-  const live = await getRequestContext();
-  assert.equal(live.workspace, "live");
-  assert.equal(state.validated, 1, "live must still refresh tokens and re-check membership through getSession");
-  assert.equal(state.liveSources, 1);
+  assert.equal((await requireServiceContext()).workspace, "demo");
 });

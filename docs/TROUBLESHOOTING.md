@@ -1,5 +1,7 @@
 # Troubleshooting
 
+> **Demo branch:** Autodesk sign-in and live API troubleshooting below is reference material for [`main`](https://github.com/autodesk-platform-services/forma-change-lab/tree/main). This runtime uses only synthetic data. For local setup and writable storage, see [Demo development and hosting](DEVELOPMENT.md).
+
 Use the demo workspace first to separate a local setup problem from an Autodesk connection
 problem. Live validation still needs the hub administrator present; do not test a write on a real
 production project to diagnose sign-in or capture.
@@ -10,7 +12,7 @@ production project to diagnose sign-in or capture.
 | --- | --- | --- |
 | OAuth reports `redirect_uri_mismatch`, or the callback is rejected. | The registered callback and `APS_CALLBACK_URL` differ. | Register **`http://localhost:8080/`**, including the trailing slash, on the APS Traditional Web App. Use that exact value in `.env.local` and restart. The registered callback is the bare root; `/api/aps/callback` is the internal handler, reached through the proxy. |
 | Sign-in says the configuration is incomplete. | An APS variable or hub id is missing, or the region is invalid. | Check the variable names against `.env.example` without sharing their values. Settings lists configuration problems. `FORMA_REGION` accepts `US`, `EMEA` or `AUS`, or leave it blank. Restart after changing `.env.local`. |
-| The account belongs to the hub, but Forma calls return 401/403. | The APS Client ID may not be provisioned for this hub. | Ask the hub administrator to add the app under **Hub Admin › Custom Integrations**. Developer portal registration alone is insufficient. Then sign in again. See the provisioning link in [Development and live setup](DEVELOPMENT.md#configure-a-live-hub). |
+| The account belongs to the hub, but Forma calls return 401/403. | The APS Client ID may not be provisioned for this hub. | Ask the hub administrator to add the app under **Hub Admin › Custom Integrations**. Developer portal registration alone is insufficient. Then sign in again. See the provisioning link in [main's live setup](https://github.com/autodesk-platform-services/forma-change-lab/blob/main/docs/DEVELOPMENT.md#configure-a-live-hub). |
 | Callback says **not a member of this hub** or **Access denied**. | Data Management did not return the configured hub in this account's hub list. | Sign in with a member of the target hub and check `FORMA_HUB_ID`. The app normalizes the `b.` prefix. A hub administrator can add the account. An Autodesk account alone does not grant hub access. |
 | Callback says `state` did not match a pending sign-in. | The link is old, has already been used, its 15-minute state expired, or it is opened in a different browser context. | Start again with **Sign in with Autodesk** in the same browser. Do not reuse or share the old callback URL. |
 | Live pages ask for sign-in again. | The local session was removed, token refresh was rejected, or hub membership could no longer be confirmed. | Sign in again and check the connection. A network failure during the membership re-check also denies access. If membership was removed, ask the hub administrator to restore it. |

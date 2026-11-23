@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { configProblems } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -13,5 +12,5 @@ export async function GET() {
       { status: 503 },
     );
   }
-  return NextResponse.json({ ok: true, store: "ok", liveConfigured: configProblems().length === 0 });
+  return NextResponse.json({ ok: true, store: "ok", workspace: "demo" });
 }
